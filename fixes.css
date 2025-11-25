@@ -1,0 +1,164 @@
+/* Perbaikan Tampilan - Mitra Utama Elektronik */
+
+/* Reset dan Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.6;
+}
+
+/* Container Consistency */
+.container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Section Spacing */
+section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+@media (max-width: 768px) {
+    section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+/* Card Consistency */
+.service-card,
+.testimonial-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card p,
+.testimonial-card p {
+    flex-grow: 1;
+}
+
+/* Grid Alignment */
+.grid {
+    align-items: stretch;
+}
+
+/* Button Consistency */
+a[href="#booking"],
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Text Alignment */
+.text-center {
+    text-align: center;
+}
+
+/* Image Consistency */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Form Input Consistency */
+input,
+select,
+textarea {
+    width: 100%;
+    font-size: 1rem;
+}
+
+/* Icon Alignment */
+i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Spacing Utilities */
+.mb-consistent {
+    margin-bottom: 1.5rem;
+}
+
+.gap-consistent {
+    gap: 1.5rem;
+}
+
+/* Hover States */
+.service-card:hover,
+.testimonial-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Mobile Fixes */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    h2 {
+        font-size: 1.75rem !important;
+    }
+    
+    .grid {
+        gap: 1.5rem;
+    }
+}
+
+/* Tablet Fixes */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Desktop Fixes */
+@media (min-width: 1025px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+/* Flexbox Alignment */
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+/* Bottom Navigation Fix */
+.bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .bottom-nav {
+        display: flex;
+    }
+    
+    body {
+        padding-bottom: 80px;
+    }
+}

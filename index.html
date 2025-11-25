@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitra Utama Elektronik - Layanan Service AC Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding-bottom: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 50%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(96, 165, 250, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+        }
+
+        /* Glassmorphism Cards - Enhanced */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px 0 rgba(31, 38, 135, 0.3),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        /* Glass Card for Footer */
+        .glass-footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-footer:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-button {
+            background: rgba(37, 99, 235, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.3);
+        }
+
+        .glass-button:hover {
+            background: rgba(29, 78, 216, 0.95);
+            box-shadow: 0 12px 40px 0 rgba(37, 99, 235, 0.4);
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .working-hours {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .closed-day {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d4ed8;
+        }
+
+        /* Form styling */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+        }
+
+        /* Bottom Navigation for Mobile - Glassmorphism */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 -8px 32px 0 rgba(31, 38, 135, 0.15);
+            z-index: 1000;
+            padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #64748b;
+            transition: all 0.2s ease;
+            padding: 8px;
+            border-radius: 12px;
+            min-width: 64px;
+        }
+
+        .bottom-nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .bottom-nav-item span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .bottom-nav-item.active {
+            color: #1e40af;
+            background: #eff6ff;
+        }
+
+        .bottom-nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        .bottom-nav-item:hover {
+            color: #1e40af;
+        }
+
+
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 80px;
+            }
+
+            .bottom-nav {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            .hero-bg {
+                text-align: center;
+            }
+
+            .service-card,
+            .testimonial-card {
+                margin-bottom: 1.5rem;
+            }
+
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            /* Hide desktop nav and hamburger on mobile */
+            nav .hidden.lg\\:flex {
+                display: none !important;
+            }
+
+            nav .lg\\:hidden {
+                display: none !important;
+            }
+
+            #mobile-menu {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text {
+                font-size: 2rem !important;
+            }
+
+            .section-padding {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .bottom-nav {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="nav-glass shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg">
+                        <i class="fas fa-snowflake text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-lg text-blue-900">Mitra Utama Elektronik</span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home"
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200 font-medium text-sm">Beranda</a>
+                    <a href="#services"
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200 font-medium text-sm">Layanan</a>
+                    <a href="#about"
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200 font-medium text-sm">Tentang
+                        Kami</a>
+                    <a href="#testimonials"
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200 font-medium text-sm">Testimoni</a>
+                    <a href="#booking"
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200 font-medium text-sm">Booking</a>
+                    <a href="https://wa.me/6285960035570?text=Halo%20Mitra%20Utama%20Elektronik%2C%20saya%20ingin%20booking%20layanan%20service%20AC."
+                        target="_blank"
+                        class="glass-button text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-200 flex items-center gap-2 text-sm">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Hubungi Kami</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-16 md:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 text-center lg:text-left">
+                    <div
+                        class="inline-block mb-4 px-4 py-2 bg-blue-500/20 backdrop-blur-sm rounded-full border border-blue-400/30">
+                        <span class="text-blue-100 text-sm font-medium">✨ Dipercaya Lebih dari 5000+ Pelanggan</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight hero-text text-white">
+                        Solusi AC Terbaik
+                        <span class="block text-blue-200">untuk Rumah & Kantor Anda</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-blue-100 max-w-2xl">
+                        Layanan service AC profesional dengan teknisi bersertifikat, harga transparan, dan garansi 30
+                        hari.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#booking"
+                            class="glass-card px-8 py-4 rounded-full text-base font-bold text-blue-700 hover:text-blue-900 transition-all duration-200 text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Booking Sekarang</span>
+                        </a>
+                        <a href="#services"
+                            class="bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-full text-base font-bold hover:bg-white/30 transition-all duration-200 text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-tools"></i>
+                            <span>Lihat Layanan</span>
+                        </a>
+                    </div>
+
+                    <!-- Stats & Working Hours - Glassmorphism -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 max-w-4xl mx-auto">
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div
+                                class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                                5000+</div>
+                            <div class="text-blue-700 text-sm mt-1 font-medium">Pelanggan Puas</div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div
+                                class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                                10+</div>
+                            <div class="text-blue-700 text-sm mt-1 font-medium">Tahun Pengalaman</div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-clock text-blue-600"></i>
+                                <span class="text-sm font-semibold text-blue-900">Buka</span>
+                            </div>
+                            <div class="text-xs text-blue-700">Sen-Min</div>
+                            <div class="text-xs text-blue-700 font-medium">08.00-20.00</div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-shield-check text-blue-600"></i>
+                                <span class="text-sm font-semibold text-blue-900">Garansi</span>
+                            </div>
+                            <div class="text-xs text-blue-700">30 Hari</div>
+                            <div class="text-xs text-blue-700 font-medium">Full Service</div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="lg:w-1/2 flex justify-center lg:justify-end">
+                    <div class="relative max-w-lg w-full">
+                        <img src="image/image.png" alt="Teknisi AC Profesional"
+                            class="rounded-2xl shadow-2xl floating w-full h-auto">
+                        <div
+                            class="absolute -bottom-4 -right-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white p-4 rounded-xl shadow-xl hover-lift">
+                            <div class="flex items-center">
+                                <div class="bg-white p-2 rounded-full mr-3">
+                                    <i class="fas fa-bolt text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm">Service 24 Jam</p>
+                                    <p class="text-xs text-blue-100">Emergency Call</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Layanan Kami</h2>
+                <p class="text-blue-700/70 max-w-2xl mx-auto text-lg">
+                    Solusi lengkap untuk kebutuhan AC Anda
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-xl w-16 h-16 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-home text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Service AC Rumah</h3>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed min-h-[72px]">
+                        Perawatan dan perbaikan AC rumah dengan teknisi bersertifikat dan berpengalaman.
+                    </p>
+                    <a href="#booking"
+                        class="inline-flex items-center text-blue-700 font-semibold hover:text-blue-900 hover:gap-3 transition-all duration-200 group">
+                        <span>Pesan Sekarang</span>
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-xl w-16 h-16 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-building text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Service AC Kantor</h3>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed min-h-[72px]">
+                        Layanan komprehensif untuk AC kantor dengan jadwal fleksibel dan harga kompetitif.
+                    </p>
+                    <a href="#booking"
+                        class="inline-flex items-center text-blue-700 font-semibold hover:text-blue-900 hover:gap-3 transition-all duration-200 group">
+                        <span>Pesan Sekarang</span>
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-xl w-16 h-16 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-wind text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Cuci AC Berkala</h3>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed min-h-[72px]">
+                        Jasa cuci AC profesional untuk kinerja optimal dan udara lebih bersih dan sehat.
+                    </p>
+                    <a href="#booking"
+                        class="inline-flex items-center text-blue-700 font-semibold hover:text-blue-900 hover:gap-3 transition-all duration-200 group">
+                        <span>Pesan Sekarang</span>
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image -->
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="image/image copy.png" alt="Tentang Mitra Utama Elektronik"
+                            class="rounded-3xl w-full animate-on-scroll shadow-2xl shadow-blue-500/20">
+                        <div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                                    <i class="fas fa-award text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-blue-900">10+ Tahun</p>
+                                    <p class="text-xs text-blue-700">Pengalaman</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <div class="inline-block mb-6 px-5 py-2.5 glass-card rounded-full">
+                        <span class="text-blue-700 text-sm font-bold">🏆 Terpercaya Sejak 2015</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 gradient-text">Mengapa Memilih Kami?</h2>
+                    <p class="text-blue-700/70 mb-10 leading-relaxed text-lg">
+                        Lebih dari 10 tahun pengalaman melayani kebutuhan AC dengan komitmen kualitas terbaik dan
+                        kepuasan pelanggan yang maksimal.
+                    </p>
+
+                    <!-- Feature Cards -->
+                    <div class="space-y-4 mb-10">
+                        <div class="glass-card p-5 rounded-2xl hover:scale-105 transition-all duration-300 group">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-user-check text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 mb-2 text-lg">Teknisi Bersertifikat</h4>
+                                    <p class="text-blue-700/70 text-sm leading-relaxed">Tim profesional dengan
+                                        sertifikasi resmi dan pengalaman bertahun-tahun</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-2xl hover:scale-105 transition-all duration-300 group">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-shield-check text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 mb-2 text-lg">Garansi 30 Hari</h4>
+                                    <p class="text-blue-700/70 text-sm leading-relaxed">Jaminan kualitas untuk setiap
+                                        layanan yang kami berikan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-2xl hover:scale-105 transition-all duration-300 group">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-tags text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 mb-2 text-lg">Harga Transparan</h4>
+                                    <p class="text-blue-700/70 text-sm leading-relaxed">Tidak ada biaya tersembunyi,
+                                        semua dijelaskan dengan jelas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking"
+                            class="glass-button text-white px-8 py-4 rounded-full font-bold transition-all duration-200 text-center flex items-center justify-center gap-2 hover:scale-105">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Booking Sekarang</span>
+                        </a>
+                        <a href="tel:+6285960035570"
+                            class="glass-card text-blue-700 hover:text-blue-900 px-8 py-4 rounded-full font-bold transition-all duration-200 text-center flex items-center justify-center gap-2 hover:scale-105"></a>
+                        <i class="fas fa-phone"></i>
+                        <span>Hubungi Kami</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3 gradient-text">Testimoni Pelanggan</h2>
+                <p class="text-blue-700/70 max-w-2xl mx-auto text-lg">
+                    Kepercayaan dan kepuasan pelanggan adalah prioritas utama kami
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                    </div>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed">
+                        "Pelayanan sangat memuaskan! AC saya dingin kembali seperti baru. Teknisi ramah, profesional,
+                        dan harga terjangkau."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center font-semibold shadow-lg shadow-blue-500/30">
+                            AS
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-blue-900">Andi Santoso</h4>
+                            <p class="text-sm text-blue-600">Metland Transyogi, Cileungsi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                    </div>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed">
+                        "Harga bersaing dan pelayanan cepat. Teknisi datang tepat waktu dan pekerjaan rapi. Sudah 3 kali
+                        pakai jasa mereka!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center font-semibold shadow-lg shadow-blue-500/30">
+                            SD
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-blue-900">Siti Dewi</h4>
+                            <p class="text-sm text-blue-600">Duta Permai, Cileungsi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                        <i class="fas fa-star text-blue-500"></i>
+                    </div>
+                    <p class="text-blue-700/70 mb-6 leading-relaxed">
+                        "Sudah beberapa kali menggunakan jasa mereka, selalu puas dengan hasilnya. Sangat recommended
+                        untuk service AC berkala!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center font-semibold shadow-lg shadow-blue-500/30">
+                            RB
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-blue-900">Rudi Budiman</h4>
+                            <p class="text-sm text-blue-600">Cileungsi Hijau</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <div class="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full">
+                    <span class="text-blue-700 text-sm font-semibold">📅 Booking Online</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3 gradient-text">Booking Layanan AC</h2>
+                <p class="text-blue-700/70 max-w-2xl mx-auto text-lg">
+                    Isi form di bawah dan kami akan menghubungi Anda via WhatsApp
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 md:p-10">
+                <div class="max-w-2xl mx-auto">
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="form-group">
+                                <label class="block text-blue-900 font-semibold mb-2 text-sm" for="name">
+                                    Nama Lengkap
+                                </label>
+                                <input type="text" id="name"
+                                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900"
+                                    placeholder="Nama Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-blue-900 font-semibold mb-2 text-sm" for="phone">
+                                    Nomor WhatsApp
+                                </label>
+                                <input type="tel" id="phone"
+                                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900"
+                                    placeholder="08123456789" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="form-group">
+                                <label class="block text-blue-900 font-semibold mb-2 text-sm" for="service">
+                                    Jenis Layanan
+                                </label>
+                                <select id="service"
+                                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900 cursor-pointer">
+                                    <option value="" disabled selected>Pilih layanan</option>
+                                    <option value="Service AC Rumah">Service AC Rumah</option>
+                                    <option value="Service AC Kantor">Service AC Kantor</option>
+                                    <option value="Cuci AC">Cuci AC</option>
+                                    <option value="Perbaikan AC">Perbaikan AC</option>
+                                    <option value="Pemasangan AC Baru">Pemasangan AC Baru</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-blue-900 font-semibold mb-2 text-sm" for="date">
+                                    Tanggal
+                                </label>
+                                <input type="date" id="date"
+                                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="block text-blue-900 font-semibold mb-2 text-sm" for="address">
+                                Alamat Lengkap
+                            </label>
+                            <textarea id="address" rows="3"
+                                class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900 resize-none"
+                                placeholder="Alamat lengkap Anda" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="block text-blue-900 font-semibold mb-2 text-sm" for="notes">
+                                Catatan <span class="text-blue-600 font-normal">(Opsional)</span>
+                            </label>
+                            <textarea id="notes" rows="3"
+                                class="w-full px-4 py-3 border-2 border-blue-100 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all bg-white text-blue-900 resize-none"
+                                placeholder="Catatan tambahan"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-green-500/30">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                            <span class="text-lg">Booking via WhatsApp</span>
+                        </button>
+
+                        <p class="text-blue-600 text-sm text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-shield-check"></i>
+                            Data Anda aman dan terlindungi
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Enhanced Glassmorphism -->
+    <footer
+        class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white py-20 overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 opacity-20">
+            <div
+                class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob">
+            </div>
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="absolute bottom-0 left-1/2 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000">
+            </div>
+        </div>
+
+        <!-- Pattern Overlay -->
+        <div
+            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDE2YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00em0wIDI0YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00ek0xMiAxNmMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHptMCAyNGMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-40">
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 max-w-6xl relative z-10">
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+                <!-- Company Info -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-4 mb-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-2xl shadow-blue-500/50 backdrop-blur-sm border border-white/20">
+                            <i class="fas fa-snowflake text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl">Mitra Utama</h3>
+                            <p class="text-blue-200 text-sm">Elektronik</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 text-sm leading-relaxed mb-6">
+                        Layanan Service AC Profesional sejak 2015. Dipercaya oleh lebih dari 5000+ pelanggan di seluruh
+                        Indonesia.
+                    </p>
+                    <div class="flex gap-3 justify-center md:justify-start">
+                        <a href="#"
+                            class="glass-footer w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300">
+                            <i class="fab fa-facebook text-blue-200 text-lg"></i>
+                        </a>
+                        <a href="#"
+                            class="glass-footer w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300">
+                            <i class="fab fa-instagram text-blue-200 text-lg"></i>
+                        </a>
+                        <a href="https://wa.me/6285960035570" target="_blank"
+                            class="glass-footer w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300">
+                            <i class="fab fa-whatsapp text-blue-200 text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold text-lg mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home"
+                                class="text-blue-200 hover:text-white transition-colors duration-200 flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                                <span>Beranda</span>
+                            </a></li>
+                        <li><a href="#services"
+                                class="text-blue-200 hover:text-white transition-colors duration-200 flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                                <span>Layanan</span>
+                            </a></li>
+                        <li><a href="#about"
+                                class="text-blue-200 hover:text-white transition-colors duration-200 flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                                <span>Tentang Kami</span>
+                            </a></li>
+                        <li><a href="#testimonials"
+                                class="text-blue-200 hover:text-white transition-colors duration-200 flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                                <span>Testimoni</span>
+                            </a></li>
+                        <li><a href="#booking"
+                                class="text-blue-200 hover:text-white transition-colors duration-200 flex items-center justify-center md:justify-start gap-2">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                                <span>Booking</span>
+                            </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold text-lg mb-6 text-white">Hubungi Kami</h4>
+                    <div class="space-y-4">
+                        <a href="tel:+6285960035570"
+                            class="glass-footer px-6 py-4 rounded-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center md:justify-start gap-3 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/30 transition-colors">
+                                <i class="fas fa-phone text-blue-200"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-blue-300">Telepon</p>
+                                <p class="text-sm font-semibold text-white">+62 859-6003-5570</p>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/6285960035570" target="_blank"
+                            class="glass-footer px-6 py-4 rounded-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center md:justify-start gap-3 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
+                                <i class="fab fa-whatsapp text-green-300"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-blue-300">WhatsApp</p>
+                                <p class="text-sm font-semibold text-white">Chat Sekarang</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 mt-12">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-blue-300 text-sm">© 2025 Mitra Utama Elektronik. All rights reserved.</p>
+                    <div class="flex gap-6 text-sm">
+                        <a href="#" class="text-blue-300 hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-blue-300 hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(20px, -50px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(50px, 50px) scale(1.05);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 20s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+    </style>
+
+    <!-- Bottom Navigation for Mobile -->
+    <nav class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active" data-section="home">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#services" class="bottom-nav-item" data-section="services">
+            <i class="fas fa-tools"></i>
+            <span>Layanan</span>
+        </a>
+        <a href="#about" class="bottom-nav-item" data-section="about">
+            <i class="fas fa-info-circle"></i>
+            <span>Tentang</span>
+        </a>
+        <a href="#testimonials" class="bottom-nav-item" data-section="testimonials">
+            <i class="fas fa-star"></i>
+            <span>Testimoni</span>
+        </a>
+        <a href="#booking" class="bottom-nav-item" data-section="booking">
+            <i class="fas fa-calendar-check"></i>
+            <span>Booking</span>
+        </a>
+    </nav>
+
+    <!-- Back to Top Button - Glassmorphism -->
+    <button id="backToTop"
+        class="fixed bottom-24 right-6 glass-card p-4 rounded-full text-blue-700 hover:text-blue-900 transition-all hidden z-50 md:bottom-6 hover:scale-110">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- WhatsApp Float Button - Glassmorphism -->
+    <a href="https://wa.me/6285960035570" target="_blank"
+        class="fixed bottom-24 left-6 bg-gradient-to-br from-green-500 to-green-600 text-white p-4 rounded-full shadow-2xl hover:shadow-green-500/50 transition-all z-50 md:bottom-6 hover:scale-110 animate-bounce">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
